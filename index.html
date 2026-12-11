@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>DARK NIGHT — an empty house at Christmas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="stylesheet" href="css/style.css"/>
+<script>
+window.addEventListener('error', function(e){
+  if (!(e instanceof ErrorEvent)) return; // ignore resource 404s (favicon etc.)
+  var loc = (e.filename||'').split('/').pop() + ':' + e.lineno + ':' + e.colno;
+  var st = (e.error && e.error.stack) ? e.error.stack.split('\n').slice(1,3).join(' <- ') : '';
+  document.title = 'ERR ' + e.message + ' @ ' + loc + ' ' + st;
+}, true);
+</script>
+<script type="importmap">
+  { "imports": { "three": "./vendor/three.module.js" } }
+</script>
+</head>
+<body>
+<div id="app">
+  <canvas id="game"></canvas>
+
+  <!-- atmosphere overlays -->
+  <div id="vignette"></div>
+  <div id="grain"></div>
+  <div id="fade"></div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="crosshair"><span></span></div>
+    <div id="interact-label" class="hidden"></div>
+    <div id="objective"><span id="objective-text"></span></div>
+    <div id="inventory"></div>
+    <div id="lore-count" class="hidden"></div>
+    <div id="toast" class="hidden"></div>
+    <div id="debug" class="hidden"></div>
+    <div id="hint-bar" class="hidden">WASD move &nbsp;·&nbsp; mouse look &nbsp;·&nbsp; click / E interact &nbsp;·&nbsp; Esc menu &nbsp;·&nbsp; F3 debug</div>
+  </div>
+
+  <!-- TITLE -->
+  <div id="title-screen" class="screen">
+    <div class="title-snow" aria-hidden="true"></div>
+    <div class="title-inner">
+      <div class="title-kicker">AN EMPTY HOUSE AT CHRISTMAS</div>
+      <h1 class="title-main">DARK<span>NIGHT</span></h1>
+      <div class="title-sub">Four tokens open the front door.<br/>The house has been waiting for someone to solve it.</div>
+      <div class="title-buttons">
+        <button id="btn-begin" class="btn btn-primary">Enter the house</button>
+        <button id="btn-continue" class="btn hidden">Continue where you left off</button>
+      </div>
+      <div class="title-foot">headphones recommended · no ghosts — just an empty, cold house</div>
+    </div>
+  </div>
+
+  <!-- PAUSE -->
+  <div id="pause-screen" class="screen hidden">
+    <div class="panel">
+      <h2>PAUSED</h2>
+      <div class="panel-row"><label for="rng-volume">Volume</label><input id="rng-volume" type="range" min="0" max="100" value="70"/></div>
+      <div class="panel-row"><label for="rng-sens">Mouse sensitivity</label><input id="rng-sens" type="range" min="20" max="300" value="100"/></div>
+      <div class="panel-buttons">
+        <button id="btn-resume" class="btn btn-primary">Resume</button>
+        <button id="btn-reset" class="btn btn-danger">Reset progress</button>
+        <button id="btn-title" class="btn">Back to title</button>
+      </div>
+      <div class="panel-note">Progress saves automatically.</div>
+    </div>
+  </div>
+
+  <!-- END -->
+  <div id="end-screen" class="screen hidden">
+    <div class="end-inner">
+      <div id="end-text"></div>
+      <button id="btn-again" class="btn btn-primary hidden">Stay a little longer</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
